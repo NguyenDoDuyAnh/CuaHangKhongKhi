@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#222;
+}
+
+#player{
+    width:50px;
+    height:50px;
+    background:lime;
+    position:absolute;
+    bottom:20px;
+    left:200px;
+}
+
+.rock{
+    width:40px;
+    height:40px;
+    background:gray;
+    border-radius:50%;
+    position:absolute;
+}
+</style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<script>
+
+const player = document.getElementById("player");
+
+let playerX = 200;
+
+// Di chuyển người chơi
+document.addEventListener("keydown", e => {
+
+    if(e.key === "a") playerX -= 15;
+    if(e.key === "d") playerX += 15;
+
+    player.style.left = playerX + "px";
+
+});
+
+const rocks = [];
+
+// Tạo đá mới
+function spawnRock(){
+
+    const rock = document.createElement("div");
+    rock.className = "rock";
+
+    const x = Math.random() * (window.innerWidth - 40);
+
+    rock.style.left = x + "px";
+    rock.style.top = "0px";
+
+    document.body.appendChild(rock);
+
+    rocks.push({
+        element: rock,
+        x: x,
+        y: 0
+    });
+
+}
+
+// Cập nhật đá
+function update(){
+
+    for(let i = rocks.length - 1; i >= 0; i--){
+
+        let rock = rocks[i];
+
+        rock.y += 4;
+
+        rock.element.style.top = rock.y + "px";
+
+        // Va chạm
+        const playerRect = player.getBoundingClientRect();
+        const rockRect = rock.element.getBoundingClientRect();
+
+        if(
+            playerRect.left < rockRect.right &&
+            playerRect.right > rockRect.left &&
+            playerRect.top < rockRect.bottom &&
+            playerRect.bottom > rockRect.top
+        ){
+            alert("Game Over!");
+            location.reload();
+        }
+
+        // Xóa đá ra khỏi màn hình
+        if(rock.y > window.innerHeight){
+
+            rock.element.remove();
+            rocks.splice(i,1);
+
+        }
+
+    }
+
+    requestAnimationFrame(update);
+
+}
+
+// Mỗi 1 giây tạo đá
+setInterval(spawnRock,1000);
+
+update();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Drag Game</title>
+
+<style>
+    body{
+        margin:0;
+        overflow:hidden;
+        background:#1e1e1e;
+        font-family:Arial;
+    }
+
+    #ground{
+        position:absolute;
+        bottom:0;
+        width:100%;
+        height:80px;
+        background:#444;
+    }
+
+    .box{
+        position:absolute;
+        width:80px;
+        height:80px;
+        border-radius:12px;
+        cursor:grab;
+        user-select:none;
+    }
+</style>
+</head>
+<body>
+
+<div id="ground"></div>
+
+<script>
+const gravity = 0.5;
+const friction = 0.98;
+const bounce = 0.7;
+
+const objects = [];
+
+function createBox(x, y, color){
+    const el = document.createElement("div");
+    el.className = "box";
+    el.style.background = color;
+
+    document.body.appendChild(el);
+
+    const obj = {
+        el,
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        width: 80,
+        height: 80,
+        dragging: false
+    };
+
+    objects.push(obj);
+
+    setupDrag(obj);
+}
+
+function setupDrag(obj){
+    let offsetX = 0;
+    let offsetY = 0;
+
+    obj.el.addEventListener("mousedown", (e)=>{
+        obj.dragging = true;
+
+        offsetX = e.clientX - obj.x;
+        offsetY = e.clientY - obj.y;
+
+        obj.vx = 0;
+        obj.vy = 0;
+    });
+
+    window.addEventListener("mousemove", (e)=>{
+        if(!obj.dragging) return;
+
+        const newX = e.clientX - offsetX;
+        const newY = e.clientY - offsetY;
+
+        obj.vx = newX - obj.x;
+        obj.vy = newY - obj.y;
+
+        obj.x = newX;
+        obj.y = newY;
+    });
+
+    window.addEventListener("mouseup", ()=>{
+        obj.dragging = false;
+    });
+}
+
+function update(){
+
+    for(const obj of objects){
+
+        if(!obj.dragging){
+
+            // gravity
+            obj.vy += gravity;
+
+            // move
+            obj.x += obj.vx;
+            obj.y += obj.vy;
+
+            // friction
+            obj.vx *= friction;
+
+            // floor collision
+            const floor = window.innerHeight - 80;
+
+            if(obj.y + obj.height > floor){
+                obj.y = floor - obj.height;
+                obj.vy *= -bounce;
+            }
+
+            // wall collision
+            if(obj.x < 0){
+                obj.x = 0;
+                obj.vx *= -bounce;
+            }
+
+            if(obj.x + obj.width > window.innerWidth){
+                obj.x = window.innerWidth - obj.width;
+                obj.vx *= -bounce;
+            }
+        }
+
+        obj.el.style.left = obj.x + "px";
+        obj.el.style.top = obj.y + "px";
+    }
+
+    requestAnimationFrame(update);
+}
+
+// tạo vật
+createBox(300, 50, "#2196F3");
+
+update();
+</script>
+
+</body>
+</html>

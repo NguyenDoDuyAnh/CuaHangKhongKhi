@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tùy chỉnh sản phẩm</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff, #e6f7ff);
+            color: #222;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: #0078ff;
+            margin-bottom: 10px;
+        }
+
+        .product-info {
+            background: #f7fbff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #0078ff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e6f0ff;
+            color: #005fcc;
+        }
+
+        .summary {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tùy chỉnh sản phẩm</h1>
+        <p>Chọn kích thước và số lượng phù hợp với nhu cầu của bạn.</p>
+
+        <div class="product-info">
+            <strong>Sản phẩm:</strong> <span id="productName">Không khí</span>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="size">Kích thước</label>
+                <select id="size">
+                    <option value="Nhỏ">Nhỏ</option>
+                    <option value="Vừa">Vừa</option>
+                    <option value="Lớn">Lớn</option>
+                    <option value="Siêu lớn">Siêu lớn</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Số lượng</label>
+                <input type="number" id="quantity" min="1" max="20" value="1">
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-primary" onclick="addToCart()">Thêm vào giỏ</button>
+                <a href="cart.html" class="btn btn-secondary">Xem giỏ hàng</a>
+                <a href="index.html" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </form>
+
+        <div class="summary" id="summary">
+            <strong>Tóm tắt đơn hàng:</strong>
+            <p>Chưa có lựa chọn</p>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const product = params.get('product') || 'Không khí';
+        const cartKey = 'shopCart';
+        document.getElementById('productName').textContent = product;
+
+        function showSummary() {
+            const size = document.getElementById('size').value;
+            const quantity = document.getElementById('quantity').value;
+            document.getElementById('summary').innerHTML = `
+                <strong>Tóm tắt đơn hàng:</strong>
+                <p>Sản phẩm: ${product}</p>
+                <p>Kích thước: ${size}</p>
+                <p>Số lượng: ${quantity}</p>
+            `;
+        }
+
+        function addToCart() {
+            const size = document.getElementById('size').value;
+            const quantity = Number(document.getElementById('quantity').value);
+            const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+            cart.push({ product, size, quantity });
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            showSummary();
+            alert('Đã thêm vào giỏ hàng!');
+        }
+    </script>
+</body>
+</html>

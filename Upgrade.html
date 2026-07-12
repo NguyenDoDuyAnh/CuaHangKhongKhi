@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upgrade Table</title>
+
+<style>
+
+.btn {
+            display: inline-block;
+            padding: 15px 50px;
+            background: #ff5a6e;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+.btn:hover{
+      transform:scale(1.05);
+      background:#ff7586;
+
+      box-shadow:0 0 20px rgba(255,90,110,0.6);
+    }
+
+body{
+  margin:0;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:#1b1029;
+  font-family:Arial;
+  color:white;
+}
+
+/* Bảng */
+.upgrade-box{
+
+  width:700px;
+  background:#2a163f;
+
+  border-radius:20px;
+  padding:30px;
+
+  box-shadow:0 0 30px rgba(255,0,100,0.3);
+
+}
+
+/* Title */
+.title{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:30px;
+  color:#ff5c7a;
+}
+
+/* Container */
+.container{
+  display:flex;
+  gap:30px;
+}
+
+/* Card */
+.card{
+
+  width:220px;
+  background:#3a2256;
+
+  border-radius:15px;
+  padding:20px;
+
+  text-align:center;
+
+  transition:0.3s;
+
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,92,122,0.5);
+}
+
+/* Image */
+.card img{
+
+  width:100%;
+  border-radius:10px;
+
+}
+
+/* Name */
+.card h2{
+  margin-top:15px;
+  color:#ff5c7a;
+}
+
+/* Stats */
+.stats{
+  margin-top:10px;
+  line-height:1.8;
+  color:#ddd;
+}
+
+/* Button */
+button{
+
+  margin-top:15px;
+  width:100%;
+
+  padding:12px;
+
+  border:none;
+  border-radius:50px;
+
+  background:#ff5c7a;
+  color:white;
+
+  font-size:16px;
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff7f98;
+  transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div class="upgrade-box">
+
+    <a href="bai4.html" class="btn">Back</a>
+
+  <div class="title">
+    Upgrade Shop
+  </div>
+
+  <div class="container">
+
+    <!-- Card 1 -->
+    <div class="card">
+
+      <img src="Sword.png">
+
+      <h2>ATK</h2>
+
+      <div class="stats">
+        Damage: +10<br>
+        Crit chance: +2%
+      </div>
+
+      <button>
+        Upgrade
+      </button>
+
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+
+      <img src="Armor.jpg">
+
+      <h2>HP</h2>
+
+      <div class="stats">
+        Defense: +20<br>
+        HP: +50
+      </div>
+
+      <button>
+        Upgrade
+      </button>
+
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+
+      <img src="Boots.png">
+
+      <h2>Speed</h2>
+
+      <div class="stats">
+        Mana: +30<br>
+        Speed: +10
+      </div>
+
+      <button>
+        Upgrade
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

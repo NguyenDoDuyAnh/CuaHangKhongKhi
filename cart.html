@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f9ff;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: #0078ff;
+            margin-bottom: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e3e3e3;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            background: #fcfdff;
+        }
+
+        .item-info strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .remove-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .summary {
+            margin-top: 20px;
+            background: #f7fbff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #0078ff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #eaf4ff;
+            color: #005fcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Giỏ hàng của bạn</h1>
+        <p>Danh sách sản phẩm bạn đã đặt.</p>
+
+        <div id="cartItems"></div>
+
+        <div class="summary" id="summaryBox">
+            <strong>Tổng cộng:</strong> 0 sản phẩm
+        </div>
+
+        <div class="actions">
+            <a href="index.html" class="btn btn-primary">Tiếp tục mua sắm</a>
+            <button class="btn btn-secondary" onclick="clearCart()">Xóa giỏ hàng</button>
+        </div>
+    </div>
+
+    <script>
+        const cartKey = 'shopCart';
+        const prices = {
+            'Không khí bình thường': 10000,
+            'Khói': 20000,
+            'Không khí lạnh': 15000,
+            'Không khí tự nhiên': 20000
+        };
+
+        function loadCart() {
+            try {
+                return JSON.parse(localStorage.getItem(cartKey) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+        }
+
+        function renderCart() {
+            const cart = loadCart();
+            const container = document.getElementById('cartItems');
+            const summaryBox = document.getElementById('summaryBox');
+
+            if (!cart.length) {
+                container.innerHTML = '<p>Giỏ hàng đang trống.</p>';
+                summaryBox.innerHTML = '<strong>Tổng cộng:</strong> 0 sản phẩm';
+                return;
+            }
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            container.innerHTML = cart.map((item, index) => {
+                const price = prices[item.product] || 0;
+                const subtotal = price * item.quantity;
+                totalItems += Number(item.quantity);
+                totalPrice += subtotal;
+                return `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <strong>${item.product}</strong>
+                            <div>Kích thước: ${item.size}</div>
+                            <div>Số lượng: ${item.quantity}</div>
+                            <div>Giá: ${subtotal.toLocaleString()} VNĐ</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})">Xóa</button>
+                    </div>
+                `;
+            }).join('');
+
+            summaryBox.innerHTML = `
+                <strong>Tổng cộng:</strong> ${totalItems} sản phẩm<br>
+                <strong>Thành tiền:</strong> ${totalPrice.toLocaleString()} VNĐ
+            `;
+        }
+
+        function removeItem(index) {
+            const cart = loadCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem(cartKey);
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

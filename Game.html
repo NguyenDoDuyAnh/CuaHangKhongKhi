@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background-color: white;
+}
+
+#box{
+    width:80px;
+    height: 80px;;
+    background:red;
+    position:absolute;
+    left: 50px;;
+    top: 50px;;
+    border-radius: 12px;
+
+
+    /* Hiệu ứng trượt */
+    transition: left 0.2s linear, top 0.2s linear;
+}
+
+#bot{
+    width:80px;
+    height:80px;
+    background:blue;
+    position:absolute;
+    left:50px;
+    top:50px;
+    border-radius: 12px;
+}
+
+#gameOverScreen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-family: sans-serif;
+    font-size: 2rem;
+    text-align: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#gameOverScreen > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#playAgainBtn {
+    padding: 10px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#gameOverScreen.show {
+    visibility: visible;
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div id="box"></div>
+<div id="bot"></div>
+<div id="gameOverScreen">
+    <div>
+        Game Over<br>Bot caught you!
+        <button id="playAgainBtn">Play Again</button>
+    </div>
+</div>
+
+<script>
+const box = document.getElementById("box");
+const bot = document.getElementById("bot");
+const gameOverScreen = document.getElementById("gameOverScreen");
+const playAgainBtn = document.getElementById("playAgainBtn");
+
+let x = 500;
+let y = 500;
+let targetX = x;
+let targetY = y;
+let botX = 50;
+let botY = 50;
+const speed = 20;
+const botSpeed = 10;
+const followSmoothness = 0.15;
+let isGameOver = false;
+
+function updatePlayer() {
+    if (isGameOver) return;
+
+    const dx = targetX - x;
+    const dy = targetY - y;
+    const distance = Math.hypot(dx, dy);
+
+    if (distance > 0.5) {
+        x += dx * followSmoothness;
+        y += dy * followSmoothness;
+    } else {
+        x = targetX;
+        y = targetY;
+    }
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+}
+
+function updateBot() {
+    if (isGameOver) return;
+
+    const dx = x - botX;
+    const dy = y - botY;
+    const distance = Math.hypot(dx, dy);
+    if (distance > 1) {
+        botX += (dx / distance) * botSpeed;
+        botY += (dy / distance) * botSpeed;
+        bot.style.left = botX + "px";
+        bot.style.top = botY + "px";
+    }
+}
+
+function checkCollision() {
+    const collided = !(x + box.offsetWidth < botX || x > botX + bot.offsetWidth || y + box.offsetHeight < botY || y > botY + bot.offsetHeight);
+    if (collided && !isGameOver) {
+        isGameOver = true;
+        gameOverScreen.classList.add("show");
+    }
+}
+
+function resetGame() {
+    isGameOver = false;
+    gameOverScreen.classList.remove("show");
+
+    x = 500;
+    y = 500;
+    targetX = x;
+    targetY = y;
+    botX = 50;
+    botY = 50;
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+    bot.style.left = botX + "px";
+    bot.style.top = botY + "px";
+
+    requestAnimationFrame(gameLoop);
+}
+
+function gameLoop() {
+    updatePlayer();
+    updateBot();
+    checkCollision();
+    if (!isGameOver) requestAnimationFrame(gameLoop);
+}
+
+document.addEventListener("mousemove", (e) => {
+    if (isGameOver) return;
+    targetX = e.clientX - box.offsetWidth / 2;
+    targetY = e.clientY - box.offsetHeight / 2;
+});
+
+playAgainBtn.addEventListener("click", resetGame);
+
+updatePlayer();
+requestAnimationFrame(gameLoop);
+</script>
+
+</body>
+</html>
